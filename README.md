@@ -36,9 +36,21 @@ But it still requires extra care to avoid potential vulnerabilities related to O
 
 # Installation
 
-Find the `clickhouse-odbc-bridge` deb, rpm, or tgz package at https://packages.clickhouse.com/deb/pool/main/c/clickhouse/ and install it.
+Download the `clickhouse-odbc-bridge` deb, rpm, or tgz package for your architecture (x86-64 or AArch64) from the [latest release](https://github.com/ClickHouse/odbc-bridge/releases/latest) and install it:
+
+```bash
+sudo dpkg -i clickhouse-odbc-bridge_*_amd64.deb         # deb
+sudo rpm -i clickhouse-odbc-bridge-*.x86_64.rpm         # rpm
+tar -xzf clickhouse-odbc-bridge-*-amd64.tgz && sudo clickhouse-odbc-bridge-*/install/doinst.sh    # tgz
+```
+
+The package contains a single binary, `/usr/bin/clickhouse-odbc-bridge`. `clickhouse-server` starts it by itself on the first query that needs it, so there is no service to configure.
+
+The rpm packages are not signed. `rpm` version 6 (for example, in Fedora 45) refuses to install unsigned packages unless `--nosignature` is given.
 
 The version of `clickhouse-odbc-bridge` does not have to correspond to `clickhouse-server`. All versions are compatible with each other. You can use the latest ODBC bridge with any ClickHouse version.
+
+The packages up to version 25.1.5.31 were published together with ClickHouse at https://packages.clickhouse.com/. ClickHouse 25.2 and later do not include the bridges, and the newer versions are published only on the [releases page](https://github.com/ClickHouse/odbc-bridge/releases) of this repository.
 
 # Documentation
 
@@ -52,7 +64,9 @@ ClickHouse ODBC Bridge is a simple and stable program. We don't plan to release 
 
 # How to Build
 
-Clone the main ClickHouse repository, https://github.com/ClickHouse/ClickHouse, switch to commit `54097d0e19c36977e3361b17e8dc897cd9e5aebc`, optionally copy all the files from this repository there, and build it as usual: https://clickhouse.com/docs/en/development/build 
+Clone the main ClickHouse repository, https://github.com/ClickHouse/ClickHouse, switch to commit `54097d0e19c36977e3361b17e8dc897cd9e5aebc`, copy all the files from this repository there (they replace the files at the same paths; without this step you get the bridge without the changes made in this repository), and build the targets `clickhouse-odbc-bridge` and `clickhouse-library-bridge` as usual: https://clickhouse.com/docs/en/development/build
+
+That commit is from February 2025, so use the tools of that time: Clang 19 and CMake 3.x (CMake 4 does not configure a cross build of that tree).
 
 # See Also
 
