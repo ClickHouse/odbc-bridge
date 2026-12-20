@@ -46,6 +46,8 @@ tar -xzf clickhouse-odbc-bridge-*-amd64.tgz && sudo clickhouse-odbc-bridge-*/ins
 
 The package contains a single binary, `/usr/bin/clickhouse-odbc-bridge`. `clickhouse-server` starts it by itself on the first query that needs it, so there is no service to configure.
 
+The rpm packages are not signed. `rpm` version 6 (for example, in Fedora 45) refuses to install unsigned packages unless `--nosignature` is given.
+
 The version of `clickhouse-odbc-bridge` does not have to correspond to `clickhouse-server`. All versions are compatible with each other. You can use the latest ODBC bridge with any ClickHouse version.
 
 The packages up to version 25.1.5.31 were published together with ClickHouse at https://packages.clickhouse.com/. ClickHouse 25.2 and later do not include the bridges, and the newer versions are published only on the [releases page](https://github.com/ClickHouse/odbc-bridge/releases) of this repository.
